@@ -1,4 +1,4 @@
-const VERSION = 1;
+const VERSION = 2;
 const NAME = 'neujahr-' + VERSION;
 const DATEIEN = [
   './',

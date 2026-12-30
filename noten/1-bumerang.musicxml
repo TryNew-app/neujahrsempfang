@@ -1517,7 +1517,7 @@
         <stem>up</stem>
         <lyric number="1" default-x="6.50" default-y="-50.22" relative-y="-30.00">
           <syllabic>middle</syllabic>
-          <text>nig</text>
+          <text>ni</text>
           </lyric>
         </note>
       </measure>
@@ -2064,7 +2064,7 @@
         <stem>up</stem>
         <lyric number="1" default-x="6.50" default-y="-55.53" relative-y="-30.00">
           <syllabic>middle</syllabic>
-          <text>nig</text>
+          <text>ni</text>
           </lyric>
         </note>
       </measure>
@@ -3036,7 +3036,7 @@
         <beam number="2">backward hook</beam>
         <lyric number="1" default-x="6.50" default-y="-55.53" relative-y="-30.00">
           <syllabic>middle</syllabic>
-          <text>mre</text>
+          <text>me</text>
           </lyric>
         </note>
       <note default-x="116.64" default-y="-169.42">
