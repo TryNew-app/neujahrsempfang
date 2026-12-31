@@ -282,7 +282,7 @@ function zeichne(){
       const info=S.takte[T.mi];
       if(info.ziffer){el(svg,'rect',{x:x+16,y:y0-33,width:17,height:17,fill:'none',stroke:'#222'});el(svg,'text',{x:x+24.5,y:y0-20,'text-anchor':'middle','font-size':13,'font-weight':700},info.ziffer)}
       if(!T.pause){
-        for(const tp of info.tempi||[]){const z=T.zeiten.filter(q=>q<=tp.on+1e-6).at(-1);
+        for(const tp of (info.tempi||[]).filter(q=>q===S.takte.find(t=>t.tempi).tempi[0])){ /* nur die erste Angabe zeigen; die übrigen wirken nur beim Abspielen */ const z=T.zeiten.filter(q=>q<=tp.on+1e-6).at(-1);
           el(svg,'text',{x:(z==null?x+12:X[z])+(info.ziffer&&tp.on<1e-6?32:12),y:y0-(info.volta||info.ziffer?34:20),'font-size':12,'font-weight':700},'♩ = '+tp.wert)}
         if(info.rit)el(svg,'text',{x:x+20,y:y0-33,'font-size':13,'font-style':'italic'},info.rit.text);
       }
