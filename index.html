@@ -54,8 +54,9 @@ input[type=range]{height:42px}
 .tempo label{display:flex;align-items:center;gap:6px}
 .kasten{padding:0 10px}.kasten label{display:flex;align-items:center;gap:6px;min-height:42px}
 .kasten input[type=checkbox]{width:22px;height:22px;margin:0}
+.umbruch{flex-basis:100%;height:0;margin-top:-8px}
 .tempo b{white-space:nowrap}
-@media(max-width:900px){.tempo input{width:110px!important}}
+@media(max-width:900px){.tempo input{width:90px!important}}
 #werk{min-width:0;max-width:100%;flex:1 1 230px;font-weight:600;color:#222;background:#fff}
 @media(max-width:760px){header{position:static}#werk{flex-basis:100%}#play,#stop{flex:1}.tempo input{width:130px!important}main{margin-top:10px;padding:0 8px}#blatt{padding:6px}}
 </style></head><body>
@@ -63,6 +64,7 @@ input[type=range]{height:42px}
 <div class="zeile">
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
+ <div class="umbruch"></div>
  <div class="tempo"><label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:150px"> <b id="tempotext"></b></label><button id="t100" title="Zurück zum normalen Tempo">100 %</button></div>
  <div class="kasten">
  <label><input id="schleife" type="checkbox"> Wiederholen: Takt</label>
@@ -341,7 +343,9 @@ function zeichne(){
           const py=n=>y+4*G-(n.dia-grund(n.clef))*G/2;
           const bY=balken?(hoch?Math.min(...gr.filter(n=>!n.rest).map(py))-28:Math.max(...gr.filter(n=>!n.rest).map(py))+28):0;
           for(const n of gr){
-            const cx=X[n.on], ng=el(svg,'g',{class:'note'});
+            // Sekunde im Akkord: wie in MuseScore eine Note auf die andere Seite des Halses
+            const versetzt=!n.rest&&alle.some(m=>!m.rest&&m.on===n.on&&m.voice===n.voice&&(hoch?n.dia-m.dia:m.dia-n.dia)===1);
+            const cx0=X[n.on], cx=cx0+(versetzt?(hoch?8.8:-8.8):0), ng=el(svg,'g',{class:'note'});
             const merk={el:ng,part:i,mi:T.mi,on:n.on,dur:n.dur}; S.marken.push(merk);
             if(n.rest){
               const voll=n.ganz||(n.on===0&&n.dur>=S.takte[T.mi].len);
@@ -369,10 +373,10 @@ function zeichne(){
             if(n.atem)el(svg,'text',{x:cx+12,y:y-3,'font-size':22,'font-weight':700,'font-family':'Georgia,serif'},',');
             el(ng,'rect',{x:cx-9,y:cy-7,width:18,height:14,fill:'transparent',stroke:'none'});
             const sx=hoch?cx+4.3:cx-4.3, se=balken?bY:cy+(hoch?-28:28);
-            if(n.type!=='whole')el(ng,'line',{x1:sx,y1:cy,x2:sx,y2:se,stroke:'currentColor','stroke-width':1.3});
+            if(n.type!=='whole'&&!versetzt)el(ng,'line',{x1:sx,y1:cy,x2:sx,y2:se,stroke:'currentColor','stroke-width':1.3});
             const fahne={eighth:0xE240,'16th':0xE242,'32nd':0xE244,'64th':0xE246}[n.type];
-            if(!balken&&fahne)glyph(ng,fahne+(hoch?0:1),sx-.6,se,false);
-            if(n.acc)vorzeichen(ng,n.acc,cx-13,cy);
+            if(!balken&&fahne&&!versetzt)glyph(ng,fahne+(hoch?0:1),sx-.6,se,false);
+            if(n.acc)vorzeichen(ng,n.acc,Math.min(cx,cx0)-13,cy);
             if(n.triller)glyph(ng,0xE566,cx,Math.min(y-5,hoch?se-6:cy-9));
             for(let k=0;k<n.dots;k++)el(ng,'circle',{cx:cx+10+k*5,cy:pos%2===0?cy-4:cy,r:1.8});
             if(n.fermata){glyph(ng,0xE4C0,cx,Math.min(y-6,hoch?se-5:cy-10))}
